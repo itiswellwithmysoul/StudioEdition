@@ -196,12 +196,14 @@ body{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh;bac
 
 .leather-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}.leather-grid .art-card{grid-column:span 2}.leather-grid .art-card:first-child{grid-column:span 6}.leather-grid .art-card:nth-last-child(-n+2){grid-column:span 3}.leather-grid .art-image{aspect-ratio:3/4;object-fit:contain;background:#f0ebe0}.leather-grid .art-card:first-child .art-image{aspect-ratio:2.6/1;object-fit:contain}.leather-grid .art-card:nth-last-child(-n+2) .art-image{aspect-ratio:5/4;object-fit:contain}@media(max-width:690px){.leather-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.leather-grid .art-card,.leather-grid .art-card:nth-last-child(-n+2){grid-column:span 1}.leather-grid .art-card:first-child{grid-column:span 2}.leather-grid .art-card:nth-child(4){grid-column:span 2;width:calc((100% - 12px)/2);justify-self:center}.leather-grid .art-card:last-child{grid-column:span 1}.leather-grid .art-card:first-child .art-image{aspect-ratio:2.2/1}.leather-grid .art-card:nth-last-child(-n+2) .art-image{aspect-ratio:3/4}.leather-grid .art-card:last-child .art-image{aspect-ratio:3/4}}
 /* Combined objects gallery */
-.clay-grid .art-image{aspect-ratio:5/4}
-.clay-grid .art-card:nth-child(n+3) .art-image{padding:clamp(12px,2vw,24px)}
+.clay-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clay-grid .art-image{aspect-ratio:4/5;padding:clamp(12px,2vw,24px)}
+.clay-grid .art-card:first-child .art-image{padding:clamp(15px,3vw,34px)}
 @media(max-width:690px){
  .clay-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
- .clay-grid .art-image{aspect-ratio:4/5;padding:10px}
- .clay-grid .art-card:nth-child(n+3) .art-image{padding:8px}
+ .clay-grid .art-card:first-child{grid-column:span 2}
+ .clay-grid .art-card:first-child .art-image{aspect-ratio:5/4;padding:24px}
+ .clay-grid .art-card:not(:first-child) .art-image{aspect-ratio:4/5;padding:8px}
  .clay-grid .art-meta{align-items:flex-start;flex-direction:column}
  .clay-grid .art-name{font-size:19px}
 }
@@ -330,7 +332,6 @@ const works=[
 {id:"bands",file:"IMG_6584.jpeg",group:"ink",name:"Bands & dots",type:"Ink study",alt:"Horizontal black-and-white sketchbook drawing with angular linework, rectangles and a band of black circles"},
 {id:"organic",file:"IMG_6591.jpeg",group:"ink",name:"Organic passage",type:"Ink study",alt:"A flowing horizontal ribbon of patterns and bold shapes across white paper in a spiral-bound sketchbook"},
 {id:"dish",file:"IMG_6533.jpeg",group:"clay",name:"Terracotta ring dish",type:"Clay object",alt:"Hand-shaped terracotta ring dish, lined with glossy orange, black and cream circular patterns"},
-{id:"token",file:"IMG_6583.jpeg",group:"clay",name:"White clay token",type:"Clay object",alt:"White circular clay token painted with a black character and attached to natural twine"},
 {id:"friend",file:"IMG_6599.jpeg",group:"clay",name:"Marked round pendant",type:"Wearable art",alt:"Dark round pendant with a hand-painted character on an adjustable black cord"},
 {id:"stone",file:"IMG_6601.jpeg",group:"clay",name:"Pendant with green accent",type:"Wearable art",alt:"Black cord necklace with a round slate-colored pendant, green stone-like accent and patterned beads"},
 {"id":"leather-pouch-collection","file":"leather-original/leather-pouch-collection.jpg","group":"leather","name":"Gathered forms","type":"Leather pouch collection","alt":"Six handmade black drawstring leather pouches with colorful cords and natural closures","originalLabel":"Original photo"},
