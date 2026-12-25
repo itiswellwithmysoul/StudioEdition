@@ -195,6 +195,16 @@ body{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh;bac
 @media(max-width:690px){.paint-studies-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.digital-grid,.graphic-grid,.photo-grid{grid-template-columns:1fr;gap:25px}.digital-grid .art-image,.graphic-grid .art-image{aspect-ratio:auto}.photo-grid .art-image{max-height:560px}.studio-nav a{padding:12px 11px}}
 
 .leather-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}.leather-grid .art-card{grid-column:span 2}.leather-grid .art-card:first-child{grid-column:span 6}.leather-grid .art-card:nth-last-child(-n+3){grid-column:span 2}.leather-grid .art-image{aspect-ratio:3/4;object-fit:contain;background:#f0ebe0}.leather-grid .art-card:first-child .art-image{aspect-ratio:2.6/1;object-fit:contain}.leather-grid .art-card:nth-last-child(-n+3) .art-image{aspect-ratio:5/4;object-fit:contain}@media(max-width:690px){.leather-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.leather-grid .art-card,.leather-grid .art-card:nth-last-child(-n+3){grid-column:span 1}.leather-grid .art-card:first-child{grid-column:span 2}.leather-grid .art-card:last-child{grid-column:span 1}.leather-grid .art-card:first-child .art-image{aspect-ratio:2.2/1}.leather-grid .art-card:nth-last-child(-n+3) .art-image{aspect-ratio:3/4}.leather-grid .art-card:last-child .art-image{aspect-ratio:3/4}}
+/* Combined objects gallery */
+.clay-grid .art-image{aspect-ratio:5/4}
+.clay-grid .art-card:nth-child(n+3) .art-image{padding:clamp(12px,2vw,24px)}
+@media(max-width:690px){
+ .clay-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .clay-grid .art-image{aspect-ratio:4/5;padding:10px}
+ .clay-grid .art-card:nth-child(n+3) .art-image{padding:8px}
+ .clay-grid .art-meta{align-items:flex-start;flex-direction:column}
+ .clay-grid .art-name{font-size:19px}
+}
 </style>
 </head>
 <body id="top">
@@ -206,10 +216,8 @@ body{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh;bac
     <a href="#work" data-filter="painting"><strong>Paintings</strong><span>Color &amp; composition</span></a>
     <a href="#work" data-filter="digital"><strong>Digital acrylic</strong><span>Digital brushwork</span></a>
     <a href="#work" data-filter="ink"><strong>Ink studies</strong><span>Line &amp; rhythm</span></a>
-    <a href="#work" data-filter="graphic"><strong>Graphic art</strong><span>Color &amp; illustration</span></a>
     <a href="#work" data-filter="photo"><strong>Photography</strong><span>Through the lens</span></a>
-    <a href="#work" data-filter="wearable"><strong>Wearable art</strong><span>Objects worn close</span></a>
-    <a href="#work" data-filter="clay"><strong>Clay &amp; objects</strong><span>Texture &amp; form</span></a>
+    <a href="#work" data-filter="clay"><strong>Clay &amp; objects</strong><span>Objects worn &amp; held</span></a>
     <a href="#work" data-filter="leather"><strong>Leather Art</strong><span>Stitch &amp; form</span></a>
     <a href="#about"><strong>About</strong><span>The artist</span></a>
   </nav>
@@ -250,9 +258,7 @@ body{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh;bac
         <button class="filter" aria-pressed="false" data-filter="painting">Paintings</button>
         <button class="filter" aria-pressed="false" data-filter="digital">Digital acrylic</button>
         <button class="filter" aria-pressed="false" data-filter="ink">Ink studies</button>
-        <button class="filter" aria-pressed="false" data-filter="graphic">Graphic art</button>
         <button class="filter" aria-pressed="false" data-filter="photo">Photography</button>
-        <button class="filter" aria-pressed="false" data-filter="wearable">Wearable art</button>
         <button class="filter" aria-pressed="false" data-filter="clay">Clay &amp; objects</button>
         <button class="filter" aria-pressed="false" data-filter="leather">Leather Art</button>
       </div>
@@ -271,20 +277,12 @@ body{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh;bac
         <div class="collection-heading"><h3>Ink studies</h3><p>Line, pattern &amp; repetition</p></div>
         <div class="art-grid ink-grid" id="ink-grid"></div>
       </section>
-      <section class="collection" id="graphic" data-collection="graphic">
-        <div class="collection-heading"><h3>Graphic art</h3><p>Bold marks &amp; playful imagery</p></div>
-        <div class="art-grid graphic-grid" id="graphic-grid"></div>
-      </section>
       <section class="collection" id="photo" data-collection="photo">
         <div class="collection-heading"><h3>Photography</h3><p>Light, detail &amp; place</p></div>
         <div class="art-grid photo-grid" id="photo-grid"></div>
       </section>
-      <section class="collection" id="wearable" data-collection="wearable">
-        <div class="collection-heading"><h3>Wearable art</h3><p>Small forms, worn close</p></div>
-        <div class="art-grid wear-grid" id="wear-grid"></div>
-      </section>
       <section class="collection" id="clay" data-collection="clay">
-        <div class="collection-heading"><h3>Clay &amp; objects</h3><p>Texture &amp; small details</p></div>
+        <div class="collection-heading"><h3>Clay &amp; objects</h3><p>Small forms, worn &amp; held</p></div>
         <div class="art-grid clay-grid" id="clay-grid"></div>
       </section>
       <section class="collection" id="leather" data-collection="leather">
@@ -329,7 +327,6 @@ const works=[
 {"id":"ember-study","file":"IMG_1860.jpeg","group":"painting","name":"Ember study","type":"Acrylic on paper","alt":"Orange and red gestural marks on a dark ochre-brown ground","grid":"paint-studies-grid","alternate":"IMG_1861.jpeg","alternateLabel":"Group photo"},
 {"id":"flower-study","file":"IMG_1852.jpeg","group":"digital","name":"Color study","type":"Digital acrylic","alt":"Square painterly abstraction in violet, yellow, red, orange and blue","unchanged":true},
 {"id":"color-in-motion","file":"IMG_1851.jpeg","group":"digital","name":"Color in motion","type":"Digital acrylic","alt":"Vibrant broad digital brushwork in green, white, cyan, magenta and yellow","unchanged":true},
-{"id":"bird-on-branch","file":"IMG_1850.jpeg","group":"digital","name":"Bird on a branch","type":"Digital acrylic","alt":"Red and yellow bird perched on a diagonal branch against turquoise","unchanged":true},
 {"id":"woodland","file":"IMG_1849.jpeg","group":"digital","name":"Woodland","type":"Digital acrylic","alt":"Expressive landscape of trees with layered green, turquoise and violet brushstrokes","unchanged":true},
 {id:"rhythm",file:"IMG_6588.jpeg",group:"ink",name:"Rhythms & patterns",type:"Ink study",alt:"Two elaborate black-and-white geometric and organic patterned drawings"},
 {id:"line",file:"IMG_6587.jpeg",group:"ink",name:"Lines in motion",type:"Ink study",alt:"Two black-and-white sketchbook drawings, one with fine interlocking angular lines and another with bold wavy organic shapes"},
@@ -338,17 +335,13 @@ const works=[
 {id:"between",file:"IMG_6590.jpeg",group:"ink",name:"Spaces between",type:"Ink study",alt:"Sketchbook spread of dense contrasting striped geometry beside airy winding channels in white"},
 {id:"bands",file:"IMG_6584.jpeg",group:"ink",name:"Bands & dots",type:"Ink study",alt:"Horizontal black-and-white sketchbook drawing with angular linework, rectangles and a band of black circles"},
 {id:"organic",file:"IMG_6591.jpeg",group:"ink",name:"Organic passage",type:"Ink study",alt:"A flowing horizontal ribbon of patterns and bold shapes across white paper in a spiral-bound sketchbook"},
-{"id":"graphic-2020","file":"IMG_1858.webp","group":"graphic","name":"2020","type":"Graphic art","alt":"Playful graphic illustration with bold outlines, colorful characters and 2020 lettering"},
-{"id":"graphic-kind","file":"IMG_1857.webp","group":"graphic","name":"Kind","type":"Graphic art","alt":"Colorful graphic illustration with expressive characters, bold lettering and city shapes","unchanged":true},
-{"id":"graphic-street","file":"IMG_1856.webp","group":"graphic","name":"Street art","type":"Graphic art","alt":"Colorful illustration of characters and graphic symbols with street art lettering"},
 {"id":"sky-reflected","file":"IMG_1854.jpeg","group":"photo","name":"Sky reflected","type":"Photography","alt":"Cloud-filled sky and mountains mirrored in still water, with grasses in the foreground"},
 {"id":"rust-turquoise","file":"IMG_1853.jpeg","group":"photo","name":"Rust & turquoise","type":"Photography","alt":"Vivid weathered turquoise and rust-colored vintage car in an open mountain landscape","unchanged":true},
 {"id":"bee-bloom","file":"IMG_1862.jpeg","group":"photo","name":"A moment in bloom","type":"Photography","alt":"Close-up of a bee on a bright orange and red coneflower","unchanged":true},
-{id:"simple",file:"IMG_6598.jpeg",group:"wearable",name:"Simple round pendant",type:"Wearable art",alt:"Dark blue-grey round pendant on a knotted black cord with a single patterned bead"},
-{id:"friend",file:"IMG_6599.jpeg",group:"wearable",name:"Marked round pendant",type:"Wearable art",alt:"Dark round pendant with a hand-painted character on an adjustable black cord"},
-{id:"stone",file:"IMG_6601.jpeg",group:"wearable",name:"Pendant with green accent",type:"Wearable art",alt:"Black cord necklace with a round slate-colored pendant, green stone-like accent and patterned beads"},
 {id:"dish",file:"IMG_6533.jpeg",group:"clay",name:"Terracotta ring dish",type:"Clay object",alt:"Hand-shaped terracotta ring dish, lined with glossy orange, black and cream circular patterns"},
 {id:"token",file:"IMG_6583.jpeg",group:"clay",name:"White clay token",type:"Clay object",alt:"White circular clay token painted with a black character and attached to natural twine"},
+{id:"friend",file:"IMG_6599.jpeg",group:"clay",name:"Marked round pendant",type:"Wearable art",alt:"Dark round pendant with a hand-painted character on an adjustable black cord"},
+{id:"stone",file:"IMG_6601.jpeg",group:"clay",name:"Pendant with green accent",type:"Wearable art",alt:"Black cord necklace with a round slate-colored pendant, green stone-like accent and patterned beads"},
 {"id":"leather-pouch-collection","file":"leather-original/leather-pouch-collection.jpg","group":"leather","name":"Gathered forms","type":"Leather pouch collection","alt":"Six handmade black drawstring leather pouches with colorful cords and natural closures","originalLabel":"Original photo"},
 {"id":"leather-orange-pouch","file":"leather-original/leather-orange-pouch.jpg","group":"leather","name":"Orange drawstring pouch","type":"Leather object","alt":"Black leather drawstring pouch with reddish edges, orange cord and a round tan closure","originalLabel":"Original photo"},
 {"id":"leather-gold-pouch","file":"leather-original/leather-gold-pouch.jpg","group":"leather","name":"Gold drawstring pouch","type":"Leather object","alt":"Black leather drawstring pouch with gold cord, black cord caps and a round wood closure","originalLabel":"Original photo"},
@@ -369,7 +362,7 @@ for (const work of works) {
   const name=document.createElement("div");name.className="art-name";name.textContent=work.name;
   const type=document.createElement("div");type.className="art-type";type.textContent=work.type;
   meta.append(name,type);card.append(button,meta);
-  document.getElementById(work.grid||({painting:"paint-grid",digital:"digital-grid",ink:"ink-grid",graphic:"graphic-grid",photo:"photo-grid",wearable:"wear-grid",clay:"clay-grid",leather:"leather-grid"}[work.group])).append(card);
+  document.getElementById(work.grid||({painting:"paint-grid",digital:"digital-grid",ink:"ink-grid",photo:"photo-grid",clay:"clay-grid",leather:"leather-grid"}[work.group])).append(card);
 }
 let selected="all",current=null,sequence=works,returnFocus=null,showAlternate=false,showOriginal=false;
 const dialog=document.getElementById("lightbox");
