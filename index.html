@@ -232,6 +232,14 @@ body{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh;bac
 @media(max-width:850px){.studio-mark-meaning{margin:7px 0 0}.studio-mark-meaning strong{font-size:15px}.studio-mark-meaning>span{font-size:10px}.studio-identity .studio-location{flex-shrink:0}}
 
 @media(min-width:851px){.studio-identity{margin-bottom:26px}}
+
+/* A curated row of three acrylic paintings */
+@media(min-width:691px){
+.paint-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.paint-grid .art-card:first-child{grid-column:auto;grid-row:auto;display:block}
+.paint-grid .art-card:first-child .art-open{flex:none}
+.paint-grid .art-card:first-child .art-image{height:auto;aspect-ratio:1/1;object-fit:contain}
+}
 </style>
 </head>
 <body id="top">
@@ -349,8 +357,6 @@ const works=[
 {id:"ochre",file:"ochre-alternate.jpeg",alternate:"IMG_6592.jpeg",group:"painting",name:"Ochre composition",type:"Painting",alt:"Mustard ochre abstract painting with turquoise circular forms, red vertical marks and intersecting etched lines"},
 {id:"turquoise",file:"IMG_6597.jpeg",group:"painting",name:"Turquoise composition",type:"Painting",alt:"Turquoise abstract painting with layered crimson, orange and black shapes and a fine black grid"},
 {id:"crimson",file:"IMG_6595.jpeg",group:"painting",name:"Crimson & turquoise",type:"Painting",alt:"Square painting, with deep crimson and three turquoise blocks to the left"},
-{id:"olive",file:"IMG_6593.jpeg",group:"painting",name:"Open form",type:"Painting",alt:"Tall olive-green painting with a white elongated organic ring form"},
-{"id":"navy-forms","file":"IMG_1855.jpeg","group":"painting","name":"Three forms","type":"Acrylic painting","alt":"Tall navy painting with three rounded cream shapes"},
 {"id":"horizon-study","file":"IMG_1861.jpeg","group":"painting","name":"Red & green study","type":"Acrylic on paper","alt":"Red and green horizontal color fields divided by a thin yellow line","grid":"paint-studies-grid","originalLabel":"Group photo"},
 {"id":"teal-study","file":"IMG_1859.jpeg","group":"painting","name":"Turquoise study","type":"Acrylic on paper","alt":"Broad textured dark brown and green strokes over turquoise paper painting","grid":"paint-studies-grid","alternate":"IMG_1861.jpeg","alternateLabel":"Group photo"},
 {"id":"ember-study","file":"IMG_1860.jpeg","group":"painting","name":"Ember study","type":"Acrylic on paper","alt":"Orange and red gestural marks on a dark ochre-brown ground","grid":"paint-studies-grid","alternate":"IMG_1861.jpeg","alternateLabel":"Group photo"},
